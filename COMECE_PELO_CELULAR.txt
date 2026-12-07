@@ -1,0 +1,46 @@
+VISTORIA_OBRAS — GERAR O APK USANDO SOMENTE O CELULAR
+
+Você vai precisar de:
+- Conta gratuita no GitHub.
+- Navegador do celular (Chrome, por exemplo).
+- Internet e espaço para baixar o APK.
+
+PARTE 1 — CRIAR O REPOSITÓRIO
+1. Baixe e extraia vistoria_obras_projeto.zip no celular? NÃO é necessário extrair no celular.
+2. No navegador, entre em https://github.com e faça login ou crie uma conta.
+3. Abra https://github.com/new
+4. Em Repository name, escreva: vistoria-obras
+5. Escolha Public (ou Private, se preferir) e toque em Create repository.
+6. No repositório, toque em Add file > Upload files.
+7. Envie o arquivo vistoria_obras_projeto.zip baixado daqui e confirme Commit changes.
+
+PARTE 2 — EXTRAIR O PROJETO NA NUVEM
+1. No repositório, abra Code > Codespaces > Create codespace on main.
+   Se não aparecer Codespaces, abra o GitHub no Chrome e ative “Versão para computador”.
+2. Quando o ambiente abrir, abra Terminal > New Terminal.
+3. Execute estes comandos, um por vez:
+
+   unzip -o vistoria_obras_projeto.zip
+   cp -a vistoria_obras/. .
+   rm -rf vistoria_obras vistoria_obras_projeto.zip
+   git add .
+   git commit -m "Preparar projeto Vistoria Obras"
+   git push
+
+PARTE 3 — AGUARDAR A COMPILAÇÃO DO APK
+1. Abra o repositório no GitHub e entre na aba Actions.
+2. Abra a execução “Gerar APK Android”.
+3. Aguarde ficar verde (Success). Se ficar vermelho (Failure), abra a execução e veja o erro; não tente instalar um APK de uma execução com falha.
+4. Na execução concluída, desça até Artifacts e toque em VISTORIA_OBRAS-Android-APK para baixar o ZIP do artefato.
+5. Abra o ZIP baixado no celular e extraia app-release.apk.
+
+PARTE 4 — INSTALAR NO ANDROID
+1. Toque em app-release.apk no app Arquivos.
+2. Se o Android pedir, permita temporariamente “Instalar apps desconhecidos” para o navegador ou app Arquivos usado para abrir o APK.
+3. Volte e toque em Instalar. Depois toque em Abrir.
+
+OBSERVAÇÕES
+- O ZIP fornecido é o código-fonte; o APK só existirá depois da compilação bem-sucedida no GitHub Actions.
+- O projeto não contém o arquivo assets/models/crack_detector.tflite. Portanto, a detecção automática por IA não estará disponível. Não interprete a triagem manual como laudo técnico.
+- Não compartilhe senha, código de autenticação ou token do GitHub com ninguém.
+- Codespaces pode ter limites de uso gratuito e pode pedir configuração de cobrança, dependendo da conta. Se isso ocorrer, não confirme cobrança sem entender o custo.

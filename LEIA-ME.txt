@@ -1,0 +1,11 @@
+MODELO DE IA OPCIONAL
+
+Coloque nesta pasta o arquivo crack_detector.tflite.
+
+O código atual espera entrada RGB 640x640 e saída no formato [1, 5, 8400]
+(cx, cy, largura, altura, confiança), com valores de caixa normalizados entre
+0 e 1. Modelos com outra arquitetura/forma de tensor exigem adaptar o serviço.
+
+Sem esse arquivo, o aplicativo abre normalmente e mantém o cadastro, avaliação
+manual, histórico e geração/compartilhamento de PDF. A detecção por IA fica
+desativada.
